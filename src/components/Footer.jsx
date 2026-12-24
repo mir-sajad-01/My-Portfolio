@@ -1,4 +1,3 @@
-
 import { motion } from 'motion/react'
 import { siteConfig } from '../data/site'
 
@@ -7,53 +6,40 @@ export default function Footer() {
     <motion.footer
       initial={{ opacity: 0, y: 20 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.5 }}
+      viewport={{ once: true, amount: 0.3 }}
       transition={{
-        duration: 0.7,
+        duration: 0.8,
         ease: [0.22, 1, 0.36, 1],
       }}
+      className="px-4 py-5 sm:px-6"
       style={{
         background: 'var(--surface)',
         borderTop: '1px solid var(--border)',
-        padding: '2.5rem 1.5rem',
       }}
     >
-      <div className="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-
-        <div className="flex flex-col items-center md:items-start">
-          <motion.span
-            whileHover={{ y: -2 }}
-            style={{
-              fontFamily: 'Syne, sans-serif',
-              fontWeight: 700,
-              fontSize: '1rem',
-              color: 'var(--light)',
-            }}
-          >
-            {siteConfig.name}
-          </motion.span>
-
-          <span
-            style={{
-              fontFamily: 'DM Mono, monospace',
-              fontSize: '0.72rem',
-              color: 'var(--muted)',
-            }}
-          >
-            Projects and skills
-          </span>
-        </div>
+      <div className="mx-auto flex max-w-6xl flex-row items-center justify-between gap-3">
+        <span
+          className="truncate"
+          style={{
+            fontFamily: 'Syne, sans-serif',
+            fontWeight: 700,
+            fontSize: '0.85rem',
+            color: 'var(--light)',
+          }}
+        >
+          {siteConfig.name}
+        </span>
 
         <p
+          className="shrink-0 text-right"
           style={{
             fontFamily: 'DM Mono, monospace',
-            fontSize: '0.72rem',
+            fontSize: '0.65rem',
             color: 'var(--muted)',
           }}
         >
-          © 2026 Sajad Bashir Mir
+          © {new Date().getFullYear()} All rights reserved.
         </p>
-
       </div>
     </motion.footer>
   )
