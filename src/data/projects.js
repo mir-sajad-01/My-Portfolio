@@ -107,13 +107,55 @@ liveUrl: 'https://task-manager-w5yw.onrender.com',
 ]
 
 export const skills = {
-  Languages: ['C', 'Java', 'JavaScript'],
-  Frontend: ['React', 'HTML', 'CSS', 'Tailwind CSS'],
-  Backend: ['Node.js', 'Express.js', 'REST APIs'],
-  Databases: ['MongoDB', 'MySQL'],
-  'Computer Science': ['DSA', 'OOP', 'DBMS', ],
-  Tools: ['Git', 'GitHub', 'VS Code'],
-}
+  Languages: ['C', 'Java', 'JavaScript', 'TypeScript'],
+
+  Frontend: [
+    'React.js',
+    'Next.js',
+    'HTML5',
+    'CSS3',
+    'Tailwind CSS',
+    'TanStack Query',
+  ],
+
+  Backend: [
+    'Node.js',
+    'Express.js',
+    'NestJS',
+    'REST APIs',
+    'JWT Authentication',
+  ],
+
+  'Databases & ORM': [
+    'MongoDB',
+    'MySQL',
+    'PostgreSQL',
+    'Prisma ORM',
+  ],
+
+  'Computer Science': [
+    'DSA',
+    'OOP',
+    'DBMS',
+    'Operating Systems',
+    'Computer Networks',
+  ],
+
+  Tools: [
+    'Git',
+    'GitHub',
+    'VS Code',
+    'Postman',
+    'Docker',
+    'Figma',
+  ],
+
+  'AI/ML': [
+    'Gemini API',
+    'Hugging Face',
+    'PyTorch',
+  ],
+};
 
 export const achievements = [
   {

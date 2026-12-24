@@ -1,4 +1,7 @@
+
+import { motion } from 'motion/react'
 import { skills } from '../data/projects'
+import { Reveal, Stagger, StaggerItem } from './Reveal'
 
 const categoryColors = {
   Languages: { pill: 'rgba(15,118,110,0.08)', border: 'rgba(15,118,110,0.16)', text: '#0f766e' },
@@ -13,67 +16,87 @@ export default function Skills() {
   return (
     <section id="skills" className="py-24" style={{ background: 'var(--bg)' }}>
       <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-16">
-          <p className="section-label mb-3">Skills</p>
-          <h2
-            style={{
-              fontFamily: 'Syne, sans-serif',
-              fontSize: 'clamp(1.8rem, 4vw, 2.5rem)',
-              fontWeight: 700,
-              color: 'var(--light)',
-            }}
-          >
-            Technical skills at a glance
-          </h2>
-        </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <Reveal>
+          <div className="text-center mb-16">
+            <p className="section-label mb-3">Skills</p>
+            <h2
+              style={{
+                fontFamily: 'Syne, sans-serif',
+                fontSize: 'clamp(1.8rem, 4vw, 2.5rem)',
+                fontWeight: 700,
+                color: 'var(--light)',
+              }}
+            >
+              Technical skills at a glance
+            </h2>
+          </div>
+        </Reveal>
+
+        <Stagger className="grid md:grid-cols-2 lg:grid-cols-3 gap-6" delay={0.12}>
           {Object.entries(skills).map(([category, items]) => {
             const colors = categoryColors[category] || categoryColors.Languages
 
             return (
-              <div key={category} className="glass-card rounded-xl p-6" style={{ minHeight: 190 }}>
-                <div className="flex items-center gap-3 mb-4">
-                  <div
-                    style={{
-                      width: 6,
-                      height: 20,
-                      borderRadius: 3,
-                      background: colors.text,
-                    }}
-                  />
-                  <span
-                    style={{
-                      fontFamily: 'Syne, sans-serif',
-                      fontSize: '0.85rem',
-                      fontWeight: 600,
-                      color: 'var(--light)',
-                      letterSpacing: '0.05em',
-                    }}
-                  >
-                    {category}
-                  </span>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {items.map(skill => (
-                    <span
-                      key={skill}
-                      className="skill-pill"
+              <StaggerItem key={category}>
+                <motion.div
+                  className="glass-card rounded-xl p-6 h-full"
+                  style={{ minHeight: 190 }}
+                  whileHover={{
+                    y: -7,
+                    transition: { duration: 0.25 },
+                  }}
+                >
+                  <div className="flex items-center gap-3 mb-4">
+                    <div
                       style={{
-                        background: colors.pill,
-                        border: `1px solid ${colors.border}`,
-                        color: colors.text,
+                        width: 6,
+                        height: 20,
+                        borderRadius: 3,
+                        background: colors.text,
+                      }}
+                    />
+
+                    <span
+                      style={{
+                        fontFamily: 'Syne, sans-serif',
+                        fontSize: '0.85rem',
+                        fontWeight: 600,
+                        color: 'var(--light)',
+                        letterSpacing: '0.05em',
                       }}
                     >
-                      {skill}
+                      {category}
                     </span>
-                  ))}
-                </div>
-              </div>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {items.map(skill => (
+                      <motion.span
+                        key={skill}
+                        className="skill-pill"
+                        style={{
+                          background: colors.pill,
+                          border: `1px solid ${colors.border}`,
+                          color: colors.text,
+                          display: 'inline-block',
+                        }}
+                        whileHover={{
+                          scale: 1.07,
+                          y: -2,
+                        }}
+                        transition={{ duration: 0.2 }}
+                      >
+                        {skill}
+                      </motion.span>
+                    ))}
+                  </div>
+                </motion.div>
+              </StaggerItem>
             )
           })}
-        </div>
+        </Stagger>
+
       </div>
     </section>
   )
