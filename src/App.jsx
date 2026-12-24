@@ -11,6 +11,7 @@ import Projects from './components/Projects'
 import Achievements from './components/Achievements'
 import Contact from './components/Contact'
 import Footer from './components/Footer'
+import Experience from "./components/Experience";
 
 import { siteConfig } from './data/site'
 
@@ -39,6 +40,7 @@ function App() {
         <Hero />
         <About />
         <Skills />
+        <Experience/>
         <Projects />
         <Achievements />
         <Contact />

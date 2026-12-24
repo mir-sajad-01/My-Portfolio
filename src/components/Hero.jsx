@@ -63,7 +63,7 @@ export default function Hero() {
             </a>
 
             <a
-              href={siteConfig.resumeUrl}
+              href={siteConfig.resumePath}
               target="_blank"
               rel="noopener noreferrer"
               className="btn-secondary"
@@ -82,17 +82,13 @@ export default function Hero() {
           className="order-2 flex justify-center lg:order-2 lg:justify-end"
         >
           <div className="relative flex w-full justify-center">
-            {/* Removed greenish glow */}
-            <div
-              className="absolute -inset-4 rounded-3xl opacity-0 blur-2xl"
-              style={{ background: "var(--bg)" }}
-            />
-
-            <img
-              src={profileImage}
-              alt="Sajad Bashir Mir"
-              className="relative h-[26rem] w-full max-w-[22rem] rounded-3xl object-contain sm:h-[26rem] sm:max-w-[22rem] lg:h-[26rem] lg:max-w-[25rem]"
-            />
+            <div className="relative rounded-3xl bg-white p-3 shadow-xl">
+              <img
+                src={profileImage}
+                alt="Sajad Bashir Mir"
+                className="relative h-[26rem] w-full max-w-[22rem] rounded-2xl object-contain sm:h-[26rem] sm:max-w-[22rem] lg:h-[26rem] lg:max-w-[25rem]"
+              />
+            </div>
           </div>
         </motion.div>
       </div>

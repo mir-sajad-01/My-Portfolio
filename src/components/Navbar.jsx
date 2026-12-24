@@ -7,6 +7,7 @@ import { siteConfig } from '../data/site'
 const navItems = [
   { label: 'About', href: '#about' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Experience', href: '#experience' },
   { label: 'Projects', href: '#projects' },
   { label: 'Achievements', href: '#achievements' },
   { label: 'Contact', href: '#contact' },
@@ -56,7 +57,7 @@ export default function Navbar() {
     }
   }
 
-  // Called after AnimatePresence finishes closing the mobile menu
+  // Called after mobile menu finishes closing
   const handleMenuExitComplete = () => {
     if (pendingSection) {
       scrollToSection(pendingSection)
@@ -72,6 +73,7 @@ export default function Navbar() {
       const sections = [
         'about',
         'skills',
+        'experience',
         'projects',
         'achievements',
         'contact',
